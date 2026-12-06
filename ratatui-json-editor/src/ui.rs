@@ -4,8 +4,8 @@ use ratatui::{
     Frame,
     layout::{Constraint, Direction, Layout},
     style::{Color, Style},
-    text::Text,
-    widgets::{Block, Borders, Paragraph},
+    text::{Line, Span, Text},
+    widgets::{Block, Borders, List, ListItem, Paragraph},
 };
 
 use crate::app::App;
@@ -34,4 +34,18 @@ pub fn ui(frame: &mut Frame, app: &App) {
     .block(title_block); // 作った枠で囲む
 
     frame.render_widget(title, chunks[0]); // 一段目に描画する
+
+    // ペアのリスト
+    let mut list_items = Vec::<ListItem>::new();
+
+    for key in app.pairs.keys() {
+        list_items.push(ListItem::new(Line::from(Span::styled(
+            format!("{: <25} : {}", key, app.pairs.get(key).unwrap()),
+            Style::default().fg(Color::Yellow),
+        ))));
+    }
+
+    let list = List::new(list_items);
+
+    frame.render_widget(list, chunks[1]);
 }
