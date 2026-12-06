@@ -1,19 +1,22 @@
 // main は単に起動ループとイベント処理を格納する場所
 
 mod app; // これがないとコンパイル対象にならない
+mod ui;
 
 use ratatui::Terminal;
 use ratatui::backend::{Backend, CrosstermBackend};
 use ratatui::crossterm::event::{
-    DisableMouseCapture, EnableMouseCapture, Event, KeyCode, KeyEventKind,
+    self, DisableMouseCapture, EnableMouseCapture, Event, KeyCode, KeyEventKind,
 };
 use ratatui::crossterm::execute;
 use ratatui::crossterm::terminal::{
     EnterAlternateScreen, LeaveAlternateScreen, disable_raw_mode, enable_raw_mode,
 };
+use std::error::Error;
 use std::io;
 
 use crate::app::{App, CurrentScreen, CurrentlyEditing};
+use crate::ui::ui;
 
 // main 処理
 fn main() -> Result<(), Box<dyn Error>> {
