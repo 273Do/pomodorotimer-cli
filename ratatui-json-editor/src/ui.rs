@@ -5,7 +5,7 @@ use ratatui::{
     layout::{Constraint, Direction, Layout, Rect},
     style::{Color, Style},
     text::{Line, Span, Text},
-    widgets::{Block, Borders, List, ListItem, Paragraph},
+    widgets::{Block, Borders, Clear, List, ListItem, Paragraph, Wrap},
 };
 
 use crate::app::{App, CurrentScreen, CurrentlyEditing};
@@ -164,5 +164,26 @@ pub fn ui(frame: &mut Frame, app: &App) {
 
         let value_text = Paragraph::new(app.value_input.clone()).block(value_block);
         frame.render_widget(value_text, popup_chunks[1]);
+
+        // exit popup
+        if let CurrentScreen::Exiting = app.current_screen {
+            frame.render_widget(Clear, frame.area()); //this clears the entire screen and anything already drawn
+            let popup_block = Block::default()
+                .title("Y/N")
+                .borders(Borders::NONE)
+                .style(Style::default().bg(Color::DarkGray));
+
+            let exit_text = Text::styled(
+                "Would you like to output the buffer as json? (y/n)",
+                Style::default().fg(Color::Red),
+            );
+            // the `trim: false` will stop the text from being cut off when over the edge of the block
+            let exit_paragraph = Paragraph::new(exit_text)
+                .block(popup_block)
+                .wrap(Wrap { trim: false });
+
+            let area = centered_rect(60, 25, frame.area());
+            frame.render_widget(exit_paragraph, area);
+        }
     }
 }
